@@ -13,7 +13,7 @@
   ],
 
   // Lifecycle
-  "initializeCommand": "mkdir -p \"$HOME/.config/jupyter-devcontainer\"",
+  "initializeCommand": "mkdir -p \"$HOME/.config/mss/jupyter-devcontainer\"",
   "postCreateCommand": "uv sync",
   "postStartCommand": "bash .devcontainer/start-jupyter.sh",
 

@@ -1,7 +1,7 @@
 [project]
 name = "Carvet-Notebooks"
 version = "0.1.0"
-description = "Add your description here"
+description = "CarVet DATA 440 notebooks: predicting vehicle fuel consumption (regression) and smog rating (classification) from vehicle specs, using NRCan Fuel Consumption Ratings data."
 readme = "README.md"
 authors = [
     { name = "Mario", email = "1535102+mssio@users.noreply.github.com" }
