@@ -1,0 +1,26 @@
+[project]
+name = "Carvet-Notebooks"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Mario", email = "1535102+mssio@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "ipykernel",
+    "jupyterlab",
+    "notebook",
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "scipy",
+    "scikit-learn",
+    "xgboost",
+    "shap",
+    "plotly",
+    "openpyxl",
+    "kagglehub",
+    "ipywidgets",
+]

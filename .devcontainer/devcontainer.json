@@ -1,0 +1,50 @@
+{
+  "name": "Carvet Jupyter Lab",
+
+  // Container
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "runArgs": ["--rm"],
+  "remoteUser": "vscode",
+  "mounts": [
+    "source=${localEnv:HOME}/.config/mss/jupyter-devcontainer,target=/home/vscode/.jupyter,type=bind",
+    "source=uv-cache,target=/home/vscode/.cache/uv,type=volume"
+  ],
+
+  // Lifecycle
+  "initializeCommand": "mkdir -p \"$HOME/.config/jupyter-devcontainer\"",
+  "postCreateCommand": "uv sync",
+  "postStartCommand": "bash .devcontainer/start-jupyter.sh",
+
+  // Ports
+  "forwardPorts": [8888],
+  "portsAttributes": {
+    "8888": {
+      "label": "JupyterLab",
+      "onAutoForward": "notify"
+    }
+  },
+
+  // Editor
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter",
+        "ms-toolsai.jupyter-renderers",
+        "charliermarsh.ruff"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
+        "python.analysis.typeCheckingMode": "basic",
+        "editor.formatOnSave": true,
+        "notebook.formatOnSave.enabled": true,
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff"
+        }
+      }
+    }
+  }
+}
