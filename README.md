@@ -19,6 +19,7 @@ The `docs/` folder holds step-by-step guides for building the notebooks:
 - [001](docs/001-smog-rating-mini-notebook-guide.md): build the smog notebook (Steps 1 to 6).
 - [002](docs/002-fuel-models-tuning-joblib-guide.md): add XGBoost, tuning, the final test and the saved model to `CarVet.ipynb`.
 - [003](docs/003-smog-models-tuning-joblib-guide.md): the same for `CarVet_smog.ipynb`.
+- [004](docs/004-fuel-time-check-guide.md): a time-based check of the final model on newer vehicles (train on model years up to 2023, test on 2024 to 2026).
 
 ### Predictors (both notebooks)
 
