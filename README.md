@@ -15,7 +15,10 @@ Jupyter notebooks for **CarVet**, the DATA 440 Group 3 project (Phase 2). The mo
 
 **`CarVet_smog.ipynb` (second output)** uses the same 7 predictors and the same preprocessing. It only uses model years 2017 to 2026, because smog ratings are missing for every earlier vehicle. It compares a most-frequent baseline, Logistic Regression, Decision Tree and Random Forest using stratified 5-fold CV, and shows a confusion matrix for the Random Forest.
 
-The `docs/` folder holds [the build guide for the smog notebook](docs/smog-raging-mini-notebook-guide.md).
+The `docs/` folder holds step-by-step guides for building the notebooks:
+- [001](docs/001-smog-rating-mini-notebook-guide.md): build the smog notebook (Steps 1 to 6).
+- [002](docs/002-fuel-models-tuning-joblib-guide.md): add XGBoost, tuning, the final test and the saved model to `CarVet.ipynb`.
+- [003](docs/003-smog-models-tuning-joblib-guide.md): the same for `CarVet_smog.ipynb`.
 
 ### Predictors (both notebooks)
 
