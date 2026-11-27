@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Mario", email = "1535102+mssio@users.noreply.github.com" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.14,<3.15"
 dependencies = [
     "ipykernel",
     "jupyterlab",
