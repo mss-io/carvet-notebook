@@ -13,9 +13,9 @@ The CarVet backend (a FastAPI web service) loads 4 files made by this notebook:
 
 The new cells use variables created earlier (`df`, `X`, `X_test`, `errors`, `test_rmse`, `test_mae`, `test_r2`, `tuned_results`, `time_results`, `test_errors`, `final_model`, `model_file`, `new_vehicle`, `co2_table`, `RANDOM_STATE`, and the `joblib`, `json`, `os`, `sklearn` and `xgboost` imports from Step 9), so run the whole notebook from the top first.
 
-**About the numbers:** All numbers come from actually running this code on our dataset, with the notebook's locked environment (`uv sync`: Python 3.14, scikit-learn 1.9.1, XGBoost 3.4.1, pandas 3.1.1, NumPy 2.5.5, SciPy 1.18.1, joblib 1.6.0). For this guide the export **must** be run locally with `uv sync`, **not in Colab**. The equivalence check in 9.5 compares the re-trained model with the DATA440 model file, and the model card records the library versions, so both only work with the exact locked versions. Colab has different versions.
+**About the numbers:** All numbers come from actually running this code on our dataset, with the notebook's locked environment (`uv sync`: Python 3.14, scikit-learn 1.9.1, XGBoost 3.4.1, pandas 3.1.1, NumPy 2.5.5, SciPy 1.18.1, joblib 1.6.0). For this guide the export **must** be run in the dev container (Linux, with the locked versions), **not in Colab** and not directly on macOS. The equivalence check in 9.5 compares the re-trained model with the DATA440 model file, and the model card records the library versions, so both only work with the exact locked versions. Colab has different versions.
 
-We ran the guide on an Apple Silicon Mac (8 cores) with these exact versions, and **the equivalence check failed**: from 5.7 on, our numbers differ slightly from the DATA440 outputs, so 9.5 used the fallback and exported the DATA440 model file. The Observation cells below describe that run. The exact versions are not enough: tree models can also give slightly different results on a different kind of processor. So run the export on **the same machine that made the DATA440 run** (the 24-core machine from guide 002), where the numbers in Steps 5 to 8 should come out exactly as submitted. Check this first: if your 5.7 table does not show 0.805 for the Decision Tree, you are not reproducing the DATA440 run, and 9.5 will use the fallback.
+We first ran the guide directly on macOS (Apple Silicon, 8 cores) with these exact versions, and **the equivalence check failed**: from 5.7 on, our numbers differ slightly from the DATA440 outputs, so 9.5 used the fallback and exported the DATA440 model file. The Observation cells below describe that run. The exact versions are not enough: on macOS, `uv` installs the macOS builds of the libraries, and these can give slightly different results from the Linux builds. Our team's run in the **dev container** (Linux, see `README.md`) on the same Mac reproduced DATA440 exactly: the check printed `True` and the re-trained model file had the same SHA-256 as the DATA440 file. So run the export **in the dev container**. Check this first: if your 5.7 table does not show 0.805 for the Decision Tree, you are not reproducing the DATA440 run, and 9.5 will use the fallback.
 
 After **Restart Kernel & Run All**, update every number in the new Observation cells to match **your** output. **Your run is the one that produces the backend files**, so the Observation cells must describe your files, not ours. The cells to check are listed at the end of this guide.
 
@@ -26,7 +26,7 @@ Heading levels follow the main notebook: `###` main steps, `####` sub-sections.
 | Decision | Choice | Why |
 |---|---|---|
 | Re-run or export only | **Re-run the whole notebook** from the top, then export | Every backend file then comes from one run, with the same `df`, `X`, `X_test` and `final_model` in memory |
-| Where to run | Locally, after `uv sync` (Python 3.14 and the locked versions in `uv.lock`), **not in Colab**, on the machine that made the DATA440 run | The equivalence check and the library versions in the model card depend on the exact versions, and tree results can also differ between processor types |
+| Where to run | In the **dev container** (Linux, Python 3.14 and the locked versions in `uv.lock`), **not in Colab** and not directly on macOS | The equivalence check and the library versions in the model card depend on the exact versions, and the macOS builds of the libraries give slightly different results from the Linux builds |
 | Keep the DATA440 model | A new cell before 9.2 copies `carvet_fuel_model.joblib` to `carvet_fuel_model.DATA440.joblib` and checks its SHA-256 | 9.2 overwrites the model file. The copy lets 9.5 prove that the re-run made the same model. The copy is not committed (it is in `.gitignore`) |
 | Equivalence check | `np.allclose(old.predict(X), final_model.predict(X))` on all 25,822 rows, plus the reference vehicle from 9.3 (5.83 L/100 km, 134 g/km) | Re-training can give a file with a different hash. Equal predictions prove it is the same model |
 | If the check fails | Restore the DATA440 file as `carvet_fuel_model.joblib` and export from it. The card then uses the DATA440 metrics and records `allclose: false` | The backend must serve the model we reported in DATA440, never an unchecked one |
@@ -40,7 +40,7 @@ Heading levels follow the main notebook: `###` main steps, `####` sub-sections.
 
 **Run time:** the new cells take a few seconds. The whole notebook (Restart Kernel & Run All) took about 2.5 minutes on our 8-core laptop, mostly the tuning cells in Step 7 (about 1 minute each).
 
-**Run it locally:** in the notebook folder, run `uv sync`, then `uv run jupyter lab` and open `CarVet.ipynb`. On a Mac, XGBoost needs the OpenMP library: if `import xgboost` fails with `libomp.dylib could not be loaded`, run `brew install libomp` first. The dev container (see `README.md`) uses the same `uv.lock`, but on a Mac it runs on the same processor as the Mac, so it does not change the result of the equivalence check.
+**Run it in the dev container:** open the repo in the dev container (see `README.md`), which runs `uv sync` and starts JupyterLab, then open `CarVet.ipynb`. The container shares the repo folder, including `.venv`, with your computer. Do not run `uv` in this folder from macOS: it replaces the Linux packages in `.venv` with macOS ones, and the notebook then fails at its first import with `Importing the numpy C-extensions failed`. If that happens, run `rm -rf .venv && uv sync --locked` in the container terminal and restart JupyterLab.
 
 **Before the run:** `carvet_fuel_model.joblib` in the repo must still be the DATA440 file. If a run already overwrote it, restore it first:
 ```bash
@@ -182,7 +182,7 @@ assert f'{ref_fuel:.2f}' == '5.83' and ref_co2 == 134, 'The reference vehicle no
 ````markdown
 **Observation:** In our run the check printed **`False`**: the re-trained model does **not** give the same predictions as the DATA440 model. So the fallback ran: `carvet_fuel_model.joblib` was restored from the DATA440 copy, and every export below uses the DATA440 model. With the DATA440 model, the reference vehicle still gives **5.83 L/100 km** and **134 g/km**, as reported in DATA440. (Our re-trained model predicted 5.82 in 9.3.)
 
-The difference is not in the model settings: the tuned settings in 7.3 are the same. It starts much earlier: even the Decision Tree in 5.7, which has no randomness left once `random_state` is fixed, gives a CV RMSE of 0.798 in our run against 0.805 in DATA440. Our run was on an Apple Silicon Mac. Tree models can choose a different split when two splits are almost equally good, and the tiny rounding differences between processor types decide which one wins. So a re-run only reproduces the DATA440 model on the same kind of machine as the DATA440 run.
+The difference is not in the model settings: the tuned settings in 7.3 are the same. It starts much earlier: even the Decision Tree in 5.7, which has no randomness left once `random_state` is fixed, gives a CV RMSE of 0.798 in our run against 0.805 in DATA440. Our run was directly on macOS. Tree models can choose a different split when two splits are almost equally good, and the tiny rounding differences between the macOS and Linux builds of the libraries decide which one wins. So a re-run only reproduces the DATA440 model in the same environment as the DATA440 run: the dev container.
 
 If your run prints `True`, replace this Observation with: the re-run model gives the same predictions as the DATA440 model on all 25,822 rows, the reference vehicle gives 5.83 L/100 km and 134 g/km, and the exports use the re-run model and its new file.
 ````
@@ -500,7 +500,7 @@ Only **your** run produces the backend files. After **Restart Kernel & Run All**
 
 ## Done when
 
-- **Restart Kernel & Run All** runs from top to bottom without errors, in the local `uv sync` environment (not Colab).
+- **Restart Kernel & Run All** runs from top to bottom without errors, in the dev container (not Colab, not directly on macOS).
 - The equivalence check in 9.5 prints `True` and the reference vehicle gives 5.83 L/100 km and 134 g/km. If it printed `False`, the fallback ran: `carvet_fuel_model.joblib` is the DATA440 file again (9.9 prints `Model is the DATA440 file: True`) and the card has `"allclose": false`.
 - Every number in the new and changed Observation cells matches the printed output. The cells to check after your run are:
   - **DATA440 copy (before 9.2):** the copy message and the hash.

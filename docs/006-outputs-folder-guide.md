@@ -352,7 +352,7 @@ If the model file ever has to be restored to the DATA440 version, the command is
 ## Done when
 
 - `git status` shows `carvet_fuel_model.joblib` and `carvet_co2_factors.json` as renamed into `outputs/`, and the top folder has no `.joblib`, `.json` or `.csv` files left.
-- **Restart Kernel & Run All** runs from top to bottom without errors, in the local `uv sync` environment (not Colab).
+- **Restart Kernel & Run All** runs from top to bottom without errors, in the dev container (not Colab, not directly on macOS).
 - Every file Step 9 writes is in `outputs/`. The 9.9 output lists the 3 hashed files with their `outputs/` paths, and 9.10 lists 5 files in `outputs/`.
 - `outputs/carvet_fuel_v1.json` has plain names in `model_file`, `vehicles_file` and `golden_file` (no `outputs/`). The `assert` in 9.8 checks this.
 - The Observation cells changed by this guide (DATA440 copy, 9.2, 9.4, 9.10) and the 3 Summary rows say `outputs/`. The numbers in them are checked against your run as guide 005 describes.
