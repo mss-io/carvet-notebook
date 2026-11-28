@@ -519,7 +519,7 @@ Only **your** run produces the backend files. After **Restart Kernel & Run All**
 
 ## Backend links
 
-Which backend requirement each new cell covers. Section numbers refer to the backend design doc, `docs/backend-design.md` in the backend repo.
+Which backend requirement each new cell covers. Section numbers refer to the backend design doc, `docs/superpowers/specs/2026-11-28-backend-design.md` in the backend repo.
 
 | Cell | Backend requirement | Design doc section |
 | :--- | :--- | :--- |
