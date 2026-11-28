@@ -20,6 +20,8 @@ The `docs/` folder holds step-by-step guides for building the notebooks:
 - [002](docs/002-fuel-models-tuning-joblib-guide.md): add XGBoost, tuning, the final test and the saved model to `CarVet.ipynb`.
 - [003](docs/003-smog-models-tuning-joblib-guide.md): the same for `CarVet_smog.ipynb`.
 - [004](docs/004-fuel-time-check-guide.md): a time-based check of the final model on newer vehicles (train on model years up to 2023, test on 2024 to 2026).
+- [005](docs/005-backend-export-guide.md): export the model card, search dataset and golden file for the CarVet backend, and check the re-run against the DATA440 model.
+- [006](docs/006-outputs-folder-guide.md): save every file the notebook writes in the `outputs/` folder.
 
 ### Predictors (both notebooks)
 
