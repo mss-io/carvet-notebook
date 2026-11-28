@@ -11,3 +11,6 @@ wheels/
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
+
+# Backup of the DATA440 model, made by the cell before 9.2 (005 and 006 guides, not committed)
+outputs/carvet_fuel_model.DATA440.joblib
