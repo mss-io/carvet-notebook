@@ -5,21 +5,22 @@
   "equivalence_check": {
     "reference_sha256": "f18867f934473c3e598a9054683072e82acd0aa99c425de389bef4e99b059d65",
     "rows": 25822,
-    "allclose": true
+    "allclose": false,
+    "note": "The re-run model did not match, so the DATA440 model file was restored and used for every export."
   },
   "vehicles_file": "carvet_vehicles_v1.csv",
   "vehicles_sha256": "e581eeaf5b0f42c2e4a489e34b23ed43d39b12c0919275d4ce5f402c9432851e",
   "golden_file": "golden_v1.csv",
   "golden_sha256": "207ecc0ab2427926cb11df261130ebfc01d62864ce566e695b6da8d09a81cca5",
-  "trained_at": "2026-11-28",
+  "trained_at": "2026-11-21",
   "python": "3.14",
   "libraries": {
-    "scikit-learn": "1.9.1",
-    "xgboost": "3.4.1",
-    "pandas": "3.1.1",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
-    "joblib": "1.6.0"
+    "scikit-learn": "1.9.0",
+    "xgboost": "3.4.0",
+    "pandas": "3.0.3",
+    "numpy": "2.4.6",
+    "scipy": "1.18.0",
+    "joblib": "1.5.3"
   },
   "target": "Combined (L/100 km)",
   "features": [
@@ -36,27 +37,27 @@
   "metrics": {
     "note": "cv and test are from the tuned model trained on the 80% split, before the final refit on all 25,822 rows. time_check trains on years <=2023 and tests on 2024-2026.",
     "cv": {
-      "rmse": 0.626,
-      "mae": 0.449,
+      "rmse": 0.627,
+      "mae": 0.45,
       "r2": 0.96
     },
     "test": {
-      "rmse": 0.631,
-      "mae": 0.442,
+      "rmse": 0.634,
+      "mae": 0.444,
       "r2": 0.96,
-      "within_1_0": 0.907
+      "within_1_0": 0.906
     },
     "time_check": {
-      "rmse": 0.888,
-      "mae": 0.617,
-      "r2": 0.9
+      "rmse": 0.901,
+      "mae": 0.623,
+      "r2": 0.896
     },
     "test_mae_by_fuel": {
-      "D": 0.39,
-      "E": 0.57,
-      "N": 0.66,
+      "D": 0.4,
+      "E": 0.58,
+      "N": 0.57,
       "X": 0.43,
-      "Z": 0.45
+      "Z": 0.46
     }
   },
   "co2_factors": {
@@ -196,7 +197,7 @@
     {
       "field": "fuel_type",
       "value": "E",
-      "msg": "E85 predictions are less accurate (average error 0.57 vs 0.43 L/100 km for regular gasoline)."
+      "msg": "E85 predictions are less accurate (average error 0.58 vs 0.43 L/100 km for regular gasoline)."
     }
   ],
   "reference": {
