@@ -11,7 +11,7 @@
   "vehicles_sha256": "e581eeaf5b0f42c2e4a489e34b23ed43d39b12c0919275d4ce5f402c9432851e",
   "golden_file": "golden_v1.csv",
   "golden_sha256": "207ecc0ab2427926cb11df261130ebfc01d62864ce566e695b6da8d09a81cca5",
-  "trained_at": "2026-11-28",
+  "trained_at": "2026-12-05",
   "python": "3.14",
   "libraries": {
     "scikit-learn": "1.9.1",

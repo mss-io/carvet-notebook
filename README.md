@@ -23,6 +23,8 @@ The `docs/` folder holds step-by-step guides for building the notebooks:
 - [005](docs/005-backend-export-guide.md): export the model card, search dataset and golden file for the CarVet backend, and check the re-run against the DATA440 model.
 - [006](docs/006-outputs-folder-guide.md): save every file the notebook writes in the `outputs/` folder.
 - [007](docs/007-observation-fixes-guide.md): update the Step 9 Observations to match the export run in the dev container.
+- [008](docs/008-phase-4-evaluation-guide.md): align `CarVet.ipynb` with the Phase 4 instructions (metric explanations, plots for every model, the tuning choice) and re-run it in the dev container.
+
 
 ### Predictors (both notebooks)
 
